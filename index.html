@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EPOCH Inc. | Creative Integration Company</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0a0a;
+      --bg-secondary: #111315;
+      --bg-card: #1a1c1e;
+      --bg-card-hover: #222426;
+      --text-primary: #f5f5f5;
+      --text-secondary: #a0a0a0;
+      --text-muted: #666;
+      --accent: #c8ff00;
+      --accent-dim: rgba(200,255,0,0.12);
+      --accent-glow: rgba(200,255,0,0.06);
+      --border: rgba(255,255,255,0.07);
+      --border-hover: rgba(200,255,0,0.2);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; font-size:16px; }
+    body {
+      font-family:'Inter','Noto Sans JP',sans-serif;
+      background:var(--bg-primary); color:var(--text-primary);
+      line-height:1.8; overflow-x:hidden;
+    }
+    img { display:block; }
+
+    /* NAV */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      padding:1rem 3rem; display:flex; justify-content:space-between; align-items:center;
+      backdrop-filter:blur(24px); background:rgba(10,10,10,0.88);
+      border-bottom:1px solid var(--border);
+    }
+    .logo { font-size:1.4rem; font-weight:800; letter-spacing:.3em; }
+    .nav-links { display:flex; gap:2.5rem; list-style:none; }
+    .nav-links a {
+      color:var(--text-secondary); text-decoration:none; font-size:.72rem;
+      font-weight:500; letter-spacing:.15em; text-transform:uppercase; transition:color .3s;
+    }
+    .nav-links a:hover { color:var(--accent); }
+
+    /* HERO */
+    .hero {
+      min-height:100vh; display:flex; align-items:center;
+      padding:8rem 5vw 4rem; position:relative; overflow:hidden;
+    }
+    .hero-bg {
+      position:absolute; top:0; right:0; width:55%; height:100%;
+      object-fit:cover; opacity:.12;
+      mask-image:linear-gradient(to left,rgba(0,0,0,.5),transparent 80%);
+      -webkit-mask-image:linear-gradient(to left,rgba(0,0,0,.5),transparent 80%);
+    }
+    .hero-content { position:relative; z-index:1; max-width:800px; }
+    .hero-label {
+      font-size:.72rem; letter-spacing:.4em; text-transform:uppercase;
+      color:var(--accent); margin-bottom:2rem; font-weight:500;
+    }
+    .hero h1 {
+      font-size:clamp(2.8rem,6.5vw,5.5rem); font-weight:900;
+      line-height:1.06; letter-spacing:-.02em; margin-bottom:1.5rem;
+    }
+    .hero h1 span { color:var(--accent); }
+    .hero-sub {
+      font-size:clamp(.95rem,1.8vw,1.3rem); color:var(--text-secondary);
+      font-weight:300; letter-spacing:.08em; margin-bottom:2.5rem;
+    }
+    .hero-tagline { font-size:.88rem; color:var(--text-secondary); line-height:2; }
+
+    /* SECTIONS */
+    section { padding:7rem 5vw; position:relative; }
+    .section-label {
+      font-size:.68rem; letter-spacing:.5em; text-transform:uppercase;
+      color:var(--accent); margin-bottom:.75rem; font-weight:600;
+    }
+    .section-title {
+      font-size:clamp(1.8rem,3.5vw,3rem); font-weight:800;
+      line-height:1.2; margin-bottom:1.25rem; letter-spacing:-.01em;
+    }
+    .section-desc {
+      color:var(--text-secondary); max-width:720px;
+      font-size:.92rem; line-height:2; margin-bottom:3.5rem;
+    }
+
+    /* ABOUT */
+    #about { background:var(--bg-secondary); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .about-keywords { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.5rem; }
+    .keyword {
+      padding:.45rem 1.1rem; border:1px solid var(--border); border-radius:100px;
+      font-size:.78rem; color:var(--text-secondary); transition:all .3s;
+    }
+    .keyword:hover { border-color:var(--accent); color:var(--accent); background:var(--accent-dim); }
+    .about-stats { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+    .stat {
+      padding:1.75rem; background:var(--bg-card); border:1px solid var(--border); border-radius:12px;
+      transition:border-color .3s;
+    }
+    .stat:hover { border-color:var(--border-hover); }
+    .stat-number { font-size:2.4rem; font-weight:800; color:var(--accent); line-height:1; margin-bottom:.4rem; }
+    .stat-label { font-size:.78rem; color:var(--text-secondary); line-height:1.5; }
+
+    /* SHOWCASE STRIP */
+    .showcase-strip {
+      display:flex; gap:1rem; padding:0 5vw 2rem; overflow-x:auto;
+      scrollbar-width:none; -ms-overflow-style:none;
+    }
+    .showcase-strip::-webkit-scrollbar { display:none; }
+    .showcase-strip img {
+      height:160px; width:auto; border-radius:10px; flex-shrink:0;
+      object-fit:cover; opacity:.85; transition:opacity .3s;
+    }
+    .showcase-strip img:hover { opacity:1; }
+
+    /* BUSINESS UNIT */
+    .unit-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+    .unit-card {
+      padding:2.25rem; background:var(--bg-secondary); border:1px solid var(--border);
+      border-radius:14px; transition:all .4s; position:relative; overflow:hidden;
+    }
+    .unit-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:3px;
+      background:var(--accent); transform:scaleX(0); transition:transform .4s;
+    }
+    .unit-card:hover::before { transform:scaleX(1); }
+    .unit-card:hover { border-color:var(--border-hover); transform:translateY(-3px); }
+    .unit-number { font-size:2.5rem; font-weight:900; color:rgba(200,255,0,.12); line-height:1; margin-bottom:1.25rem; }
+    .unit-card h3 { font-size:1rem; font-weight:700; letter-spacing:.08em; margin-bottom:.4rem; }
+    .unit-card h4 {
+      font-size:.7rem; color:var(--accent); letter-spacing:.15em;
+      text-transform:uppercase; margin-bottom:1rem; font-weight:500;
+    }
+    .unit-card p { font-size:.82rem; color:var(--text-secondary); line-height:1.9; }
+
+    /* BUSINESS FIELD */
+    #field { background:var(--bg-secondary); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+    .field-list { display:grid; grid-template-columns:repeat(3,1fr); gap:.75rem; }
+    .field-item {
+      padding:1.25rem 1.5rem; background:var(--bg-card); border:1px solid var(--border);
+      border-radius:10px; font-size:.82rem; color:var(--text-secondary);
+      display:flex; align-items:center; gap:.75rem; transition:all .3s;
+    }
+    .field-item:hover { border-color:var(--accent); color:var(--text-primary); }
+    .field-item .dot { width:5px; height:5px; background:var(--accent); border-radius:50%; flex-shrink:0; }
+
+    /* CLIENT LOGOS */
+    .client-strip {
+      display:flex; flex-wrap:wrap; gap:1.5rem; align-items:center;
+      justify-content:center; padding:2rem 0; opacity:.6;
+    }
+    .client-strip img { height:28px; width:auto; filter:brightness(0) invert(1); opacity:.5; }
+
+    /* ORGANIZATION */
+    .org-content { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+    .org-diagram { display:flex; flex-direction:column; align-items:center; gap:1.5rem; }
+    .org-center {
+      width:130px; height:130px; border-radius:50%; background:var(--accent);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:800; font-size:1.1rem; color:var(--bg-primary); letter-spacing:.15em;
+    }
+    .org-items { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; max-width:380px; }
+    .org-item {
+      padding:.45rem .9rem; background:var(--bg-card); border:1px solid var(--border);
+      border-radius:8px; font-size:.72rem; letter-spacing:.1em; font-weight:500;
+    }
+
+    /* TEAM */
+    .team-scroll {
+      display:flex; gap:1.25rem; overflow-x:auto; padding-bottom:1rem;
+      scrollbar-width:none; -ms-overflow-style:none;
+    }
+    .team-scroll::-webkit-scrollbar { display:none; }
+    .team-member {
+      flex-shrink:0; width:200px; text-align:center;
+    }
+    .team-member img {
+      width:200px; height:200px; object-fit:cover; border-radius:12px;
+      border:1px solid var(--border); margin-bottom:.75rem;
+      filter:grayscale(.3); transition:filter .3s;
+    }
+    .team-member:hover img { filter:grayscale(0); }
+    .team-member h4 { font-size:.85rem; font-weight:600; margin-bottom:.2rem; }
+    .team-member p { font-size:.68rem; color:var(--text-secondary); line-height:1.4; }
+
+    /* WORKS FILTER */
+    .works-controls { margin-bottom:2rem; }
+    .works-search-row { display:flex; gap:1rem; margin-bottom:1.25rem; align-items:center; flex-wrap:wrap; }
+    .works-search {
+      flex:1; min-width:240px; padding:.7rem 1.1rem;
+      background:var(--bg-card); border:1px solid var(--border);
+      border-radius:10px; color:var(--text-primary);
+      font-size:.88rem; font-family:inherit; outline:none; transition:border-color .3s;
+    }
+    .works-search::placeholder { color:var(--text-muted); }
+    .works-search:focus { border-color:var(--accent); }
+    .filter-tags { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:1.5rem; }
+    .filter-tag {
+      padding:.35rem .85rem; border:1px solid var(--border); border-radius:100px;
+      font-size:.68rem; color:var(--text-secondary); cursor:pointer;
+      transition:all .3s; background:transparent; font-family:inherit;
+      letter-spacing:.08em; text-transform:uppercase; font-weight:500;
+    }
+    .filter-tag:hover,.filter-tag.active {
+      border-color:var(--accent); color:var(--accent); background:var(--accent-dim);
+    }
+    .works-count { font-size:.78rem; color:var(--text-secondary); margin-bottom:1.5rem; }
+    .works-count span { color:var(--accent); font-weight:700; }
+
+    /* WORKS GRID */
+    .works-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem; }
+    .work-card {
+      background:var(--bg-secondary); border:1px solid var(--border);
+      border-radius:14px; overflow:hidden; transition:all .4s;
+    }
+    .work-card:hover { border-color:var(--border-hover); transform:translateY(-3px); }
+    .work-card.featured { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; }
+    .work-card.hidden { display:none !important; }
+    .work-visual { height:220px; background:var(--bg-card); position:relative; overflow:hidden; }
+    .work-card.featured .work-visual { height:100%; min-height:320px; }
+    .work-visual img { width:100%; height:100%; object-fit:cover; transition:transform .6s; }
+    .work-card:hover .work-visual img { transform:scale(1.04); }
+    .work-info { padding:1.75rem; }
+    .work-category {
+      font-size:.68rem; letter-spacing:.18em; text-transform:uppercase;
+      color:var(--accent); margin-bottom:.6rem; font-weight:500;
+    }
+    .work-info h3 { font-size:1rem; font-weight:700; margin-bottom:.6rem; line-height:1.5; }
+    .work-info p { font-size:.82rem; color:var(--text-secondary); line-height:1.8; }
+    .work-tags { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.8rem; }
+    .work-tag {
+      padding:.2rem .65rem; background:var(--accent-dim); border-radius:100px;
+      font-size:.65rem; color:var(--accent); font-weight:500;
+    }
+    .no-results { text-align:center; padding:3rem 2rem; color:var(--text-secondary); font-size:.9rem; display:none; }
+
+    /* OTHER WORKS */
+    .other-works-section { margin-top:4rem; border-top:1px solid var(--border); padding-top:3rem; }
+    .other-works-category { margin-bottom:2.5rem; }
+    .other-works-category h3 {
+      font-size:.75rem; letter-spacing:.3em; text-transform:uppercase;
+      color:var(--accent); margin-bottom:1.25rem; font-weight:600;
+    }
+    .other-works-grid {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:1rem;
+    }
+    .other-work-item {
+      background:var(--bg-card); border:1px solid var(--border); border-radius:10px;
+      overflow:hidden; transition:all .3s;
+    }
+    .other-work-item:hover { border-color:var(--border-hover); transform:translateY(-2px); }
+    .other-work-item img { width:100%; height:140px; object-fit:cover; }
+    .other-work-item .ow-info { padding:1rem; }
+    .other-work-item h4 { font-size:.8rem; font-weight:600; margin-bottom:.3rem; line-height:1.4; }
+    .other-work-item p { font-size:.7rem; color:var(--text-secondary); line-height:1.5; }
+    .other-work-item .ow-tag {
+      display:inline-block; margin-top:.4rem; font-size:.6rem; color:var(--accent);
+      letter-spacing:.1em; text-transform:uppercase;
+    }
+
+    /* AWARDS */
+    #awards { background:var(--bg-secondary); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+    .awards-content { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .award-categories { display:flex; flex-wrap:wrap; gap:.6rem; }
+    .award-cat {
+      padding:.5rem 1.1rem; background:var(--bg-card); border:1px solid var(--border);
+      border-radius:8px; font-size:.78rem; color:var(--text-secondary); letter-spacing:.04em;
+    }
+
+    /* GROUP */
+    .group-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+    .group-card {
+      padding:1.75rem; background:var(--bg-secondary); border:1px solid var(--border); border-radius:12px;
+      transition:border-color .3s;
+    }
+    .group-card:hover { border-color:var(--border-hover); }
+    .group-card h3 { font-size:.88rem; font-weight:700; margin-bottom:.6rem; letter-spacing:.04em; }
+    .group-card p { font-size:.78rem; color:var(--text-secondary); line-height:1.8; }
+
+    /* OSERU */
+    .oseru-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center; }
+    .oseru-images { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+    .oseru-images img { width:100%; height:120px; object-fit:cover; border-radius:8px; border:1px solid var(--border); }
+
+    /* FOOTER */
+    footer {
+      padding:3.5rem 5vw; border-top:1px solid var(--border);
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    .footer-logo { font-size:1.2rem; font-weight:800; letter-spacing:.3em; }
+    footer small { color:var(--text-secondary); font-size:.72rem; }
+
+    /* ANIMATION */
+    .fade-in { opacity:0; transform:translateY(24px); transition:opacity .7s ease,transform .7s ease; }
+    .fade-in.visible { opacity:1; transform:translateY(0); }
+
+    /* RESPONSIVE */
+    @media(max-width:1024px){
+      .about-grid,.org-content,.awards-content,.oseru-grid { grid-template-columns:1fr; }
+      .unit-grid { grid-template-columns:1fr 1fr; }
+      .field-list { grid-template-columns:1fr 1fr; }
+      .works-grid { grid-template-columns:1fr; }
+      .work-card.featured { grid-template-columns:1fr; }
+      .group-grid { grid-template-columns:1fr 1fr; }
+      .other-works-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:640px){
+      nav { padding:.8rem 1.5rem; }
+      .nav-links { display:none; }
+      section { padding:4rem 1.5rem; }
+      .hero { padding:6rem 1.5rem 3rem; }
+      .unit-grid,.about-stats,.field-list,.group-grid { grid-template-columns:1fr; }
+      .other-works-grid { grid-template-columns:1fr; }
+      footer { flex-direction:column; gap:1rem; }
+      .hero-bg { width:100%; opacity:.06; }
+      .showcase-strip img { height:100px; }
+      .team-member { width:150px; }
+      .team-member img { width:150px; height:150px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">EPOCH</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#business">Business</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#works">Works</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#group">Group</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="images/image2.jpeg" alt="" class="hero-bg">
+  <div class="hero-content">
+    <p class="hero-label">Creative Integration Company</p>
+    <h1>WE ARE<br><span>CREATIVE</span><br>INTEGRATION<br>COMPANY</h1>
+    <p class="hero-sub">FOR BRAND DESIGN & TOTAL COMMUNICATION.<br>MAKE USE OF ALL CREATIVE.</p>
+    <p class="hero-tagline">
+      手段・手法・ジャンルの異なるユニークな個がオーダーメイドでチームを形成。<br>
+      戦略、企画立案から制作までをワンストップでプロデュース。
+    </p>
+  </div>
+</section>
+
+<!-- SHOWCASE STRIP -->
+<div class="showcase-strip">
+  <img src="images/image10.png" alt=""><img src="images/image11.png" alt=""><img src="images/image12.png" alt="">
+  <img src="images/image13.png" alt=""><img src="images/image14.png" alt=""><img src="images/image15.png" alt="">
+  <img src="images/image4.jpeg" alt=""><img src="images/image5.png" alt=""><img src="images/image9.jpeg" alt="">
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid fade-in">
+    <div>
+      <p class="section-label">About EPOCH</p>
+      <h2 class="section-title">インデペンデント<br>インテグレーション<br>カンパニー</h2>
+      <p class="section-desc">
+        EPOCHは、手段・手法ジャンルの異なるユニークな能力を持ったインデペンデントな個が所属する組織です。
+        それらの個がEPOCHという箱の元にチームとしてインテグレーションすることで、ありとあらゆる領域の多様な表現の中から最適解を追及した上で、選択し、提案。
+        クライアントの課題をクリエイティブで解決し、実制作まで実行できるクリエイティブ・エージェンシー／プロダクション／コンサルティングファームです。
+      </p>
+      <div class="about-keywords">
+        <span class="keyword">Brand Design</span>
+        <span class="keyword">Total Promotion</span>
+        <span class="keyword">Creative Consulting</span>
+        <span class="keyword">Production</span>
+        <span class="keyword">Content Planning</span>
+        <span class="keyword">IP Development</span>
+        <span class="keyword">Space Design</span>
+      </div>
+    </div>
+    <div class="about-stats">
+      <div class="stat"><div class="stat-number">250+</div><div class="stat-label">年間クライアント企業数</div></div>
+      <div class="stat"><div class="stat-number">810</div><div class="stat-label">年間案件数</div></div>
+      <div class="stat"><div class="stat-number">300+</div><div class="stat-label">国内外の広告賞受賞</div></div>
+      <div class="stat"><div class="stat-number">2013</div><div class="stat-label">設立年</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS UNIT -->
+<section id="business">
+  <p class="section-label fade-in">Business Unit</p>
+  <h2 class="section-title fade-in">3つのコア事業</h2>
+  <p class="section-desc fade-in">
+    インデペンデントな個がそれぞれのフィールドで活躍しながら、3つの事業が「インテグレーション」することで統合的な視点で企業やブランドの課題を解決します。
+  </p>
+  <div class="unit-grid">
+    <div class="unit-card fade-in">
+      <div class="unit-number">01</div>
+      <h3>クリエイティブプラニング</h3>
+      <h4>Creative Planning</h4>
+      <p>統合的なコンセプトを主軸にメディア横断した多様な広告クリエイティブやブランドデザイン、ブランディングの戦略・企画・演出・実行を行います。</p>
+    </div>
+    <div class="unit-card fade-in">
+      <div class="unit-number">02</div>
+      <h3>プロダクションワーク</h3>
+      <h4>Production Work</h4>
+      <p>プロデューサーを中心にWEB・映像・グラフィック・CG・イベント・建築・商品開発などの多様な分野で制作業務全般を行います。</p>
+    </div>
+    <div class="unit-card fade-in">
+      <div class="unit-number">03</div>
+      <h3>クリエイターマネジメント</h3>
+      <h4>Creator Management</h4>
+      <p>映像・WEB・グラフィック・デジタルなど、幅広い分野のディレクターやコピーライター、アートディレクター、モーショングラファー、イラストレーターなどのマネージメントを行います。</p>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS FIELD -->
+<section id="field">
+  <p class="section-label fade-in">Business Field</p>
+  <h2 class="section-title fade-in">EPOCHが得意とすること</h2>
+  <p class="section-desc fade-in">TOTAL BRANDING / BRAND DESIGN & TOTAL PROMOTION / COMMUNICATIONを軸に、多岐にわたる領域でクライアントの課題を解決します。</p>
+  <div class="field-list">
+    <div class="field-item fade-in"><span class="dot"></span>クリエイティブコンサルティング / 戦略立案</div>
+    <div class="field-item fade-in"><span class="dot"></span>ブランドデザイン / ブランディング</div>
+    <div class="field-item fade-in"><span class="dot"></span>トータルプロモーション / コミュニケーション</div>
+    <div class="field-item fade-in"><span class="dot"></span>建築 / 空間プロデュース / スペースデザイン</div>
+    <div class="field-item fade-in"><span class="dot"></span>IP開発 / キャラクター開発 / イラスト開発</div>
+    <div class="field-item fade-in"><span class="dot"></span>コンテンツプラニング / プロデュース</div>
+    <div class="field-item fade-in"><span class="dot"></span>商品・サービス企画開発</div>
+    <div class="field-item fade-in"><span class="dot"></span>SNS・AD・オンラインマーケティング</div>
+    <div class="field-item fade-in"><span class="dot"></span>全領域におけるプロダクション / 制作・実行</div>
+  </div>
+</section>
+
+<!-- ORGANIZATION -->
+<section id="organization">
+  <div class="org-content fade-in">
+    <div>
+      <p class="section-label">Organization</p>
+      <h2 class="section-title">クリエイティブ<br>バイリンガルな組織</h2>
+      <p class="section-desc">
+        各領域のスペシャリストであり、企画・演出の核となる様々なタイプのディレクターが所属。
+        領域の異なるディレクター間でも共通の価値感やコンセプトを生み出し、
+        よりクオリティーの高い複合的なクリエイティブをプロデュースするバイリンガルな組織です。
+      </p>
+      <p style="font-size:.84rem;color:var(--text-secondary);line-height:2;">
+        共通した「言語」を持った統合プランニング・プロデュースにより、<br>
+        アイデア・コンセプト・クリエイティブで、より連動性のあるクリエーションを実現します。
+      </p>
+    </div>
+    <div class="org-diagram">
+      <div class="org-center">EPOCH</div>
+      <div class="org-items">
+        <span class="org-item">WEB</span><span class="org-item">MOVIE</span>
+        <span class="org-item">GRAPHIC</span><span class="org-item">EVENT</span>
+        <span class="org-item">ARCHITECT</span><span class="org-item">SNS</span>
+        <span class="org-item">APP</span><span class="org-item">SERVICE</span>
+        <span class="org-item">PR</span><span class="org-item">CG</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" style="background:var(--bg-secondary);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <p class="section-label fade-in">Our Team</p>
+  <h2 class="section-title fade-in">クリエイティブボードメンバー</h2>
+  <p class="section-desc fade-in">手段・手法・ジャンルの異なるユニークな能力を持った個が所属。プロジェクトごとに要望に合わせ、チームでインテグレーションし最適解を具現化します。</p>
+  <div class="team-scroll fade-in">
+    <div class="team-member"><img src="images/image66.jpeg" alt="佐々木 渉"><h4>佐々木 渉</h4><p>Chief Creative Officer<br>Creative Director, Planner</p></div>
+    <div class="team-member"><img src="images/image67.jpeg" alt="伊藤 直樹"><h4>伊藤 直樹</h4><p>Creative Director<br>Entrepreneur, Artist</p></div>
+    <div class="team-member"><img src="images/image68.jpeg" alt="中村 洋基"><h4>中村 洋基</h4><p>Creative Director<br>Marketing, Bisdev</p></div>
+    <div class="team-member"><img src="images/image69.jpeg" alt="藤井 亮"><h4>藤井 亮</h4><p>Creative Director<br>Film Director, Art Director</p></div>
+    <div class="team-member"><img src="images/image82.jpeg" alt="藤巻 百合香"><h4>藤巻 百合香</h4><p>Copywriter, Planner</p></div>
+    <div class="team-member"><img src="images/image84.jpeg" alt="増田 圭吾"><h4>増田 圭吾</h4><p>Art Director</p></div>
+    <div class="team-member"><img src="images/image86.jpeg" alt="落合 剛之"><h4>落合 剛之</h4><p>Art Director</p></div>
+    <div class="team-member"><img src="images/image96.jpeg" alt="千原 徹也"><h4>千原 徹也</h4><p>Film Director<br>Art Director</p></div>
+    <div class="team-member"><img src="images/image98.jpeg" alt="佐野 文彦"><h4>佐野 文彦</h4><p>Architect, Artist</p></div>
+    <div class="team-member"><img src="images/image100.jpeg" alt="濱村 裕也"><h4>濱村 裕也</h4><p>PR Designer</p></div>
+    <div class="team-member"><img src="images/image104.jpeg" alt="石澤 秀次郎"><h4>石澤 秀次郎</h4><p>Founder<br>Account Executive</p></div>
+  </div>
+</section>
+
+<!-- FEATURE WORKS -->
+<section id="works">
+  <p class="section-label fade-in">Feature Works</p>
+  <h2 class="section-title fade-in">実績紹介</h2>
+  <p class="section-desc fade-in">
+    ブランドデザインからプロモーション、イベント、映像、OOH、AI活用まで、多岐にわたるクリエイティブワークを手掛けています。
+  </p>
+
+  <div class="works-controls fade-in">
+    <div class="works-search-row">
+      <input type="text" class="works-search" id="worksSearch" placeholder="キーワードで検索（例: ブランディング、映像、イベント...）">
+    </div>
+    <div class="filter-tags" id="filterTags">
+      <button class="filter-tag active" data-filter="all">ALL</button>
+      <button class="filter-tag" data-filter="BRANDING">BRANDING</button>
+      <button class="filter-tag" data-filter="MOVIE">MOVIE</button>
+      <button class="filter-tag" data-filter="EVENT">EVENT</button>
+      <button class="filter-tag" data-filter="PR">PR</button>
+      <button class="filter-tag" data-filter="OOH">OOH</button>
+      <button class="filter-tag" data-filter="WEB">WEB</button>
+      <button class="filter-tag" data-filter="GRAPHIC">GRAPHIC</button>
+      <button class="filter-tag" data-filter="SNS">SNS</button>
+      <button class="filter-tag" data-filter="TVCM">TVCM</button>
+      <button class="filter-tag" data-filter="AI">AI</button>
+    </div>
+    <div class="works-count"><span id="worksCountNum">12</span> projects</div>
+  </div>
+
+  <div class="works-grid" id="worksGrid">
+
+    <!-- 1. DAISO -->
+    <div class="work-card featured fade-in" data-tags="BRANDING,GRAPHIC,WEB,MOVIE,SHOP" data-text="DAISO ダイソー リブランディング CI VI 店舗デザイン 大創産業">
+      <div class="work-visual"><img src="images/image246.jpeg" alt="DAISO"></div>
+      <div class="work-info">
+        <p class="work-category">Total Rebranding</p>
+        <h3>DAISO（ダイソー）トータル・リブランディング</h3>
+        <p>世界28の国と地域に5,542店舗を展開するダイソーブランド。CI・VIの設計と構築から、店舗デザイン、SPツール、WEBサイト、ブランドムービー、リクルートサイトなど、リブランディングプロジェクトをトータルプロデュース。</p>
+        <div class="work-tags"><span class="work-tag">CI・VI</span><span class="work-tag">SHOP</span><span class="work-tag">GRAPHIC</span><span class="work-tag">WEB</span><span class="work-tag">MOVIE</span></div>
+      </div>
+    </div>
+
+    <!-- 2. SoftBank -->
+    <div class="work-card fade-in" data-tags="BRANDING,EVENT,PR,MOVIE,WEB,GRAPHIC" data-text="SoftBank ソフトバンク 先端技術研究所 We are Activators ギジュツノチカラ">
+      <div class="work-visual"><img src="images/image252.jpeg" alt="SoftBank"></div>
+      <div class="work-info">
+        <p class="work-category">Branding & Brand Design</p>
+        <h3>ソフトバンク 先端技術研究所</h3>
+        <p>新しい技術を社会実装するための研究・開発組織のトータルブランディング。CI・VI定義からブランドツール、ブランドムービー、WEBサイト、自動運転車両外装デザイン、技術展「ギジュツノチカラ」の開催まで統合的に制作。</p>
+        <div class="work-tags"><span class="work-tag">CI・VI</span><span class="work-tag">EVENT</span><span class="work-tag">PR</span><span class="work-tag">MOVIE</span><span class="work-tag">WEB</span></div>
+      </div>
+    </div>
+
+    <!-- 3. SCEARN -->
+    <div class="work-card fade-in" data-tags="BRANDING,GRAPHIC,WEB" data-text="SCEARN セアン オンワード樫山 ブランドデザイン デイリーラグジュアリー ファッション">
+      <div class="work-visual"><img src="images/image264.jpg" alt="SCEARN"></div>
+      <div class="work-info">
+        <p class="work-category">Brand Design & Web</p>
+        <h3>SCEARN（セアン）ブランドデザイン</h3>
+        <p>オンワード樫山が手掛けるデイリーラグジュアリーブランド。日本の伝統美をモダンに再解釈したVI設計、ショッパー・ハンガーなどのツール、公式サイト制作まで、ミニマルかつ奥行きのあるブランド体験を構築。</p>
+        <div class="work-tags"><span class="work-tag">CI・VI</span><span class="work-tag">GRAPHIC</span><span class="work-tag">WEB</span></div>
+      </div>
+    </div>
+
+    <!-- 4. Mercari -->
+    <div class="work-card fade-in" data-tags="EVENT,PR,WEB" data-text="メルカリ Mercari ウチの実家 不用品 イベント SNS 80万待ち">
+      <div class="work-visual"><img src="images/image270.jpeg" alt="メルカリ"></div>
+      <div class="work-info">
+        <p class="work-category">Event / PR / Web</p>
+        <h3>メルカリ「ウチの実家」</h3>
+        <p>原宿に"昭和・平成レトロな疑似実家"を再現。メルカリで出会える懐かしいモノ2,000点以上を集めた没入型施設。TV11番組の露出に加え、SNSでは最大80分待ちになるほどの連日満員の規格外イベントに。</p>
+        <div class="work-tags"><span class="work-tag">EVENT</span><span class="work-tag">PR</span><span class="work-tag">WEB</span></div>
+      </div>
+    </div>
+
+    <!-- 5. SmartHR -->
+    <div class="work-card fade-in" data-tags="MOVIE,PR" data-text="SmartHR アクセシビリティ ムービー やさしさ 障害者週間 well-working">
+      <div class="work-visual"><img src="images/image282.jpeg" alt="SmartHR"></div>
+      <div class="work-info">
+        <p class="work-category">Movie / PR</p>
+        <h3>SmartHR アクセシビリティ スペシャルムービー</h3>
+        <p>「仕組みで解決できることをやさしさで解決しない」を体現するムービー。前半と後半の転換によるサプライズで、アクセシビリティを考えるきっかけを創出。600万以上のインプレッションを獲得。</p>
+        <div class="work-tags"><span class="work-tag">MOVIE</span><span class="work-tag">PR</span></div>
+      </div>
+    </div>
+
+    <!-- 6. 積水ハウス -->
+    <div class="work-card fade-in" data-tags="MOVIE,GRAPHIC,OOH,PR,SNS,TVCM" data-text="積水ハウス 男性育休 プロジェクト 81企業 PRアワード">
+      <div class="work-visual"><img src="images/image292.jpeg" alt="積水ハウス"></div>
+      <div class="work-info">
+        <p class="work-category">Movie / Graphic / OOH / PR / SNS / TVCM</p>
+        <h3>積水ハウス 男性育休プロジェクト</h3>
+        <p>81の企業・団体に呼びかけ、業種・業態を超えて「育休を考える」共創プロジェクトを展開。TVCM、OOH、SNS等のメディアを横断し、男性育休取得率向上に貢献。PRアワードグランプリ2022シルバー賞受賞。</p>
+        <div class="work-tags"><span class="work-tag">TVCM</span><span class="work-tag">OOH</span><span class="work-tag">PR</span><span class="work-tag">SNS</span></div>
+      </div>
+    </div>
+
+    <!-- 7. ZEUS WiFi -->
+    <div class="work-card fade-in" data-tags="GRAPHIC,MOVIE,PR,SNS,AI" data-text="ZEUS WiFi ガンバレルーヤ AIデジタルツイン 生成AI HUMAN LIFE">
+      <div class="work-visual"><img src="images/image302.jpg" alt="ZEUS WiFi"></div>
+      <div class="work-info">
+        <p class="work-category">Graphic / Movie / PR / SNS / AI</p>
+        <h3>ZEUS WiFi for GLOBAL AIデジタルツインプロモーション</h3>
+        <p>多忙なガンバレルーヤを101台のカメラで撮影しAIデジタルツイン化。わずか15分のスタジオ撮影で、ハワイ・エジプト・韓国など世界各国の旅ビジュアルを短期間で実現。制作効率とコスト削減を両立させた次世代手法。</p>
+        <div class="work-tags"><span class="work-tag">AI</span><span class="work-tag">MOVIE</span><span class="work-tag">PR</span><span class="work-tag">SNS</span></div>
+      </div>
+    </div>
+
+    <!-- 8. 呪術廻戦 -->
+    <div class="work-card fade-in" data-tags="OOH,MOVIE" data-text="集英社 呪術廻戦 渋谷 デジタルサイネージ 13面 150万再生">
+      <div class="work-visual"><img src="images/image311.jpeg" alt="呪術廻戦"></div>
+      <div class="work-info">
+        <p class="work-category">OOH / Movie</p>
+        <h3>呪術廻戦 渋谷13面連動デジタルサイネージ</h3>
+        <p>連載4周年・累計7000万部突破記念。渋谷駅ハチ公前の13面デジタルサイネージを劇場化した完全オリジナルムービー。声優録り下ろしセリフも含め、Twitter/YouTubeで150万以上のオーガニック再生を突破。</p>
+        <div class="work-tags"><span class="work-tag">OOH</span><span class="work-tag">MOVIE</span></div>
+      </div>
+    </div>
+
+    <!-- 9. やさしくないミュージアム -->
+    <div class="work-card fade-in" data-tags="EVENT,PR,WEB,MOVIE" data-text="やさしくないミュージアム WOWOW IPC パラリンピック 車いす WHO I AM">
+      <div class="work-visual"><img src="images/image321.jpeg" alt="やさしくないミュージアム"></div>
+      <div class="work-info">
+        <p class="work-category">Event / PR / Web / Movie</p>
+        <h3>やさしくないミュージアム</h3>
+        <p>WOWOWとIPC共同プロジェクト。車いすに乗らないと入場できない"やさしくない"展示を通じてパラアスリートの凄さを体感。事前受付3日で満席、累計約4,770万impをオーガニックで獲得。内閣府大臣も視察に訪れた。</p>
+        <div class="work-tags"><span class="work-tag">EVENT</span><span class="work-tag">PR</span><span class="work-tag">WEB</span><span class="work-tag">MOVIE</span></div>
+      </div>
+    </div>
+
+    <!-- 10. FC町田ゼルビア -->
+    <div class="work-card fade-in" data-tags="MOVIE,GRAPHIC,OOH" data-text="FC町田ゼルビア THE国立DAY J1 サッカー 塗り替えろ 黒田監督">
+      <div class="work-visual"><img src="images/image330.jpeg" alt="FC町田ゼルビア"></div>
+      <div class="work-info">
+        <p class="work-category">Movie / Graphic / OOH</p>
+        <h3>FC町田ゼルビア「THE 国立 DAY」</h3>
+        <p>J1初挑戦のFC町田ゼルビア国立開催プロモーション。「勝って常識を塗り替えろ。」のコピーと共に、渋谷を中心にJ1クラブ史上最多級のOOHを展開。映像では新聞・雑誌写真をダイナミックに活用し高揚感を演出。</p>
+        <div class="work-tags"><span class="work-tag">MOVIE</span><span class="work-tag">GRAPHIC</span><span class="work-tag">OOH</span></div>
+      </div>
+    </div>
+
+    <!-- 11. ハースト婦人画報社 -->
+    <div class="work-card fade-in" data-tags="MOVIE,GRAPHIC,OOH,WEB" data-text="ハースト婦人画報社 国木田独歩 118年 手紙広告 メディアソリューション">
+      <div class="work-visual"><img src="images/image337.jpeg" alt="ハースト婦人画報社"></div>
+      <div class="work-info">
+        <p class="work-category">Movie / Graphic / OOH / Web</p>
+        <h3>ハースト婦人画報社「拝啓 118年前の国木田独歩様」</h3>
+        <p>『婦人画報』初代編集長・国木田独歩へ現社長が贈る「手紙」形式の企業広告。メディアソリューションカンパニーとしての宣言と感謝を綴り、OOH・雑誌・新聞・デジタル広告でオンオフ横断展開。</p>
+        <div class="work-tags"><span class="work-tag">MOVIE</span><span class="work-tag">GRAPHIC</span><span class="work-tag">OOH</span><span class="work-tag">WEB</span></div>
+      </div>
+    </div>
+
+    <!-- 12. ディンクスマッチ -->
+    <div class="work-card fade-in" data-tags="MOVIE,GRAPHIC,SNS,PR" data-text="ディンクスマッチ DINKS マッチングアプリ 多様性 ドキュメンタリー">
+      <div class="work-visual"><img src="images/image347.jpeg" alt="ディンクスマッチ"></div>
+      <div class="work-info">
+        <p class="work-category">Movie / Graphic / SNS / PR</p>
+        <h3>マッチングトゥデイ「ディンクスマッチ」</h3>
+        <p>子どもを持たない選択をした人のためのマッチングアプリのブランディング・ローンチプロモーション。DINKs当事者のドキュメンタリームービーで共感を生み、PRストーリー設計で社会的合意を目指した。</p>
+        <div class="work-tags"><span class="work-tag">MOVIE</span><span class="work-tag">GRAPHIC</span><span class="work-tag">SNS</span><span class="work-tag">PR</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="no-results" id="noResults">検索条件に一致するプロジェクトが見つかりませんでした。</div>
+
+  <!-- OTHER WORKS -->
+  <div class="other-works-section fade-in">
+    <p class="section-label">Other Works</p>
+    <h2 class="section-title" style="margin-bottom:2.5rem;">その他の実績</h2>
+
+    <!-- TVCM -->
+    <div class="other-works-category">
+      <h3>TVCM</h3>
+      <div class="other-works-grid">
+        <div class="other-work-item"><img src="images/image361.png" alt="アンド美容外科"><div class="ow-info"><h4>アンド美容外科</h4><p>「美しくなるは、人間の権利だ。」ブランドTVCM制作</p><span class="ow-tag">TVCM・MOVIE</span></div></div>
+        <div class="other-work-item"><img src="images/image365.jpeg" alt="美酢"><div class="ow-info"><h4>美酢（ミチョ）TVCMシリーズ</h4><p>今田美桜さん起用のブランドCMを発売当初からプロデュース</p><span class="ow-tag">TVCM・GRAPHIC</span></div></div>
+        <div class="other-work-item"><img src="images/image370.png" alt="FF7"><div class="ow-info"><h4>PS4 FINAL FANTASY VII REMAKE</h4><p>伝説の名作リメイクの期待感を高めるTVCM制作</p><span class="ow-tag">TVCM・MOVIE</span></div></div>
+      </div>
+    </div>
+
+    <!-- WEB MOVIE -->
+    <div class="other-works-category">
+      <h3>Web Movie</h3>
+      <div class="other-works-grid">
+        <div class="other-work-item"><img src="images/image374.jpeg" alt="呪術廻戦23巻"><div class="ow-info"><h4>呪術廻戦 23巻発売記念ムービー</h4><p>8000万部突破記念。"死滅回游"を幻想的に描いたスペシャル映像</p><span class="ow-tag">WEB MOVIE</span></div></div>
+        <div class="other-work-item"><img src="images/image378.png" alt="Sleepy Tofu"><div class="ow-info"><h4>Sleepy Tofu ブランドムービー</h4><p>台湾発マットレスブランドの世界観を描くムービー制作</p><span class="ow-tag">WEB MOVIE</span></div></div>
+        <div class="other-work-item"><img src="images/image383.jpeg" alt="ANESSA"><div class="ow-info"><h4>ANESSA × ドラえもん</h4><p>限定デザインパッケージのTVCM・WEB MOVIE制作</p><span class="ow-tag">TVCM・WEB MOVIE</span></div></div>
+      </div>
+    </div>
+
+    <!-- AI MOVIE -->
+    <div class="other-works-category">
+      <h3>AI Movie</h3>
+      <div class="other-works-grid">
+        <div class="other-work-item"><img src="images/image389.png" alt="24世紀ラーメン"><div class="ow-info"><h4>24世紀ラーメン 店舗映像</h4><p>AI生成素材と3DCGを融合した近未来型ラーメン店の演出映像</p><span class="ow-tag">AI MOVIE・OOH</span></div></div>
+        <div class="other-work-item"><img src="images/image393.jpeg" alt="Uber"><div class="ow-info"><h4>Uber「本当にあったタクシーの怖い話」</h4><p>全編AI技術のみで構成。約1ヶ月で完遂した次世代映像制作</p><span class="ow-tag">AI MOVIE</span></div></div>
+        <div class="other-work-item"><img src="images/image398.jpeg" alt="LASTCALL"><div class="ow-info"><h4>LASTCALL ティザームービー</h4><p>全編AIワークフローに挑戦。実写と見分けがつかないリアルな質感を追求</p><span class="ow-tag">AI MOVIE</span></div></div>
+      </div>
+    </div>
+
+    <!-- MUSIC VIDEO -->
+    <div class="other-works-category">
+      <h3>Music Video</h3>
+      <div class="other-works-grid">
+        <div class="other-work-item"><img src="images/image401.jpeg" alt="Yoga Lin"><div class="ow-info"><h4>Yoga Lin × Ng KiPin「Time」</h4><p>世界初のアドレサブル広告技術を駆使したパーソナライズMV</p><span class="ow-tag">WEB・MOVIE</span></div></div>
+        <div class="other-work-item"><img src="images/image405.jpeg" alt="Snow Man"><div class="ow-info"><h4>Snow Man「悪戯な天使」MV</h4><p>ポップでファンタジックな世界観をハイクオリティな映像表現で具現化</p><span class="ow-tag">MOVIE</span></div></div>
+        <div class="other-work-item"><img src="images/image410.jpeg" alt="安室奈美恵"><div class="ow-info"><h4>安室奈美恵 "Anything" for Google Chrome</h4><p>世界初のChrome拡張機能を使ったMV。ファンとの新たな接点を創出</p><span class="ow-tag">WEB・MOVIE</span></div></div>
+      </div>
+    </div>
+
+    <!-- PR CREATIVE -->
+    <div class="other-works-category">
+      <h3>PR Creative</h3>
+      <div class="other-works-grid">
+        <div class="other-work-item"><img src="images/image416.png" alt="SmartHR 100年史"><div class="ow-info"><h4>SmartHR "働く"の100年史</h4><p>ピクセルアニメで1世紀の働き方の歴史を2分で駆け抜けるムービー</p><span class="ow-tag">MOVIE・TVCM・PR</span></div></div>
+        <div class="other-work-item"><img src="images/image420.jpeg" alt="Microsoft Surface"><div class="ow-info"><h4>Microsoft Surface「まだタイトルのない君へ。」</h4><p>楽曲タイトルを潜ませたエール広告。SNSで議論を創出</p><span class="ow-tag">MOVIE・GRAPHIC・PR</span></div></div>
+        <div class="other-work-item"><img src="images/image425.jpeg" alt="JR九州ホテルズ"><div class="ow-info"><h4>JR九州ホテルズ&リゾーツ ブランドムービー</h4><p>「五感で味わう旅」をテーマに洗練された映像美で表現</p><span class="ow-tag">MOVIE</span></div></div>
+      </div>
+    </div>
+
+    <!-- WEB / ONLINE -->
+    <div class="other-works-category">
+      <h3>Web / Online Promotion</h3>
+      <div class="other-works-grid">
+        <div class="other-work-item"><img src="images/image431.jpeg" alt="サクセス24"><div class="ow-info"><h4>花王サクセス24 × 西野七瀬</h4><p>Instagramアカウント全体を使った24日間連続企画。再生数1000万以上</p><span class="ow-tag">MOVIE・Instagram・PR</span></div></div>
+        <div class="other-work-item"><img src="images/image435.jpeg" alt="D&G×呪術廻戦"><div class="ow-info"><h4>ドルチェ&ガッバーナ × 呪術廻戦</h4><p>異色コラボの特設サイトとポップアップストア映像制作</p><span class="ow-tag">WEB・MOVIE</span></div></div>
+        <div class="other-work-item"><img src="images/image440.png" alt="M ドラマ"><div class="ow-info"><h4>土曜ナイトドラマ「M」SPコンテンツ</h4><p>90年代ガラケーサイト再現。Twitterトレンド入りの話題に</p><span class="ow-tag">WEB・TV</span></div></div>
+      </div>
+    </div>
+
+    <!-- LOCAL CREATIVE -->
+    <div class="other-works-category">
+      <h3>Local Creative</h3>
+      <div class="other-works-grid">
+        <div class="other-work-item"><img src="images/image446.jpeg" alt="撮りフェス"><div class="ow-info"><h4>撮りフェス in 室蘭</h4><p>"日本一のフォトジェニックシティ"を目指す24時間滞在型フォトコンテスト</p><span class="ow-tag">EVENT・WEB・MOVIE</span></div></div>
+        <div class="other-work-item"><img src="images/image450.jpeg" alt="つくばエクスプレス"><div class="ow-info"><h4>「新つくば」移住サイト</h4><p>つくばエクスプレス沿線への移住PRサイト・ブランド動画制作</p><span class="ow-tag">WEB・MOVIE</span></div></div>
+        <div class="other-work-item"><img src="images/image455.jpeg" alt="観光庁"><div class="ow-info"><h4>観光庁・文化庁 WEBリニューアルコーチ</h4><p>行政事業の専門コーチとしてWEBサイト構築を支援</p><span class="ow-tag">WEB・CONSULTING</span></div></div>
+      </div>
+    </div>
+
+    <!-- TV -->
+    <div class="other-works-category">
+      <h3>TV</h3>
+      <div class="other-works-grid">
+        <div class="other-work-item"><img src="images/image459.png" alt="Schick"><div class="ow-info"><h4>Schick × ABEMA「今日、好きになりました。」</h4><p>番組の世界観を再現したタイアップ広告制作</p><span class="ow-tag">GRAPHIC・MOVIE</span></div></div>
+        <div class="other-work-item"><img src="images/image462.jpeg" alt="NHK紅白"><div class="ow-info"><h4>第69回NHK紅白歌合戦 グランドオープニング</h4><p>平成最後の紅白。アーカイブス映像と4K高精細映像の融合</p><span class="ow-tag">TV・MOVIE</span></div></div>
+        <div class="other-work-item"><img src="images/image468.jpg" alt="豊臣兄弟"><div class="ow-info"><h4>NHK大河ドラマ「豊臣兄弟！」</h4><p>LEDウォールによるバーチャルプロダクション技術で第1話アバンタイトル制作</p><span class="ow-tag">TV</span></div></div>
+      </div>
+    </div>
+
+    <!-- EVENT -->
+    <div class="other-works-category">
+      <h3>Event</h3>
+      <div class="other-works-grid">
+        <div class="other-work-item"><img src="images/image474.png" alt="amazarashi"><div class="ow-info"><h4>amazarashi 武道館公演「新言語秩序」</h4><p>スマホで演出に参加する世界初の試みを含む総合映像演出</p><span class="ow-tag">MOVIE・EVENT・LIVE</span></div></div>
+        <div class="other-work-item"><img src="images/image478.jpeg" alt="Searching Planet"><div class="ow-info"><h4>Google × 日本科学未来館「The Searching Planet」</h4><p>球体LEDサイネージで地球上の検索データをビジュアライズ</p><span class="ow-tag">EVENT・MOVIE・WEB</span></div></div>
+        <div class="other-work-item"><img src="images/image483.jpeg" alt="超推し活展"><div class="ow-info"><h4>メルカリ「超推し活展」</h4><p>昭和・平成・令和の推しカルチャーを約1,000点で体感。4日間で約17,000人来場</p><span class="ow-tag">EVENT・GRAPHIC・PR</span></div></div>
+      </div>
+    </div>
+
+    <!-- WEB SITE -->
+    <div class="other-works-category">
+      <h3>Web Site</h3>
+      <div class="other-works-grid">
+        <div class="other-work-item"><img src="images/image488.jpeg" alt="LUUP"><div class="ow-info"><h4>LUUP コーポレートサイトリニューアル</h4><p>電動キックボードシェアリングの社会実装の意義を発信するサイト</p><span class="ow-tag">WEB</span></div></div>
+        <div class="other-work-item"><img src="images/image492.jpeg" alt="丸岡城"><div class="ow-info"><h4>丸岡城 公式サイト</h4><p>北陸唯一の現存天守。1576年築城の歴史を伝える公式サイト制作</p><span class="ow-tag">WEB</span></div></div>
+        <div class="other-work-item"><img src="images/image497.jpeg" alt="スイカゲーム"><div class="ow-info"><h4>スイカゲーム 公式ポータルサイト</h4><p>フルーツが弾けて転がるインタラクティブ演出の公式サイト</p><span class="ow-tag">WEB・MOVIE</span></div></div>
+      </div>
+    </div>
+
+    <!-- GRAPHIC -->
+    <div class="other-works-category">
+      <h3>Graphic</h3>
+      <div class="other-works-grid">
+        <div class="other-work-item"><img src="images/image500.png" alt="ReFa"><div class="ow-info"><h4>ReFa BEAUTECH CURL IRON</h4><p>プロモーションツールの企画・制作・プロデュース</p><span class="ow-tag">GRAPHIC・MOVIE</span></div></div>
+        <div class="other-work-item"><img src="images/image504.jpeg" alt="CITIZEN YOAKE"><div class="ow-info"><h4>CITIZEN YOAKE COLLECTION</h4><p>世界初電波時計30周年記念。ヘリ空撮による夜明けビジュアル</p><span class="ow-tag">GRAPHIC・WEB・MOVIE</span></div></div>
+        <div class="other-work-item"><img src="images/image509.jpeg" alt="URBAN RESEARCH"><div class="ow-info"><h4>URBAN RESEARCH TECHNOLOGY</h4><p>伊藤沙莉×渋川清彦の架空研究所キャンペーン制作</p><span class="ow-tag">GRAPHIC・MOVIE</span></div></div>
+      </div>
+    </div>
+
+    <!-- PACKAGE DESIGN -->
+    <div class="other-works-category">
+      <h3>Package Design</h3>
+      <div class="other-works-grid">
+        <div class="other-work-item"><img src="images/image518.jpeg" alt="Uchi Cafe"><div class="ow-info"><h4>LAWSON Uchi Café 日本のフルーツアイス</h4><p>国産フルーツ果汁のシズル感を表現した10種のパッケージ</p><span class="ow-tag">PACKAGE DESIGN</span></div></div>
+        <div class="other-work-item"><img src="images/image522.jpeg" alt="PHOEBE"><div class="ow-info"><h4>PHOEBE BEAUTY UP パッケージリニューアル</h4><p>化粧水・クリームの新パッケージと化粧箱のリデザイン</p><span class="ow-tag">PACKAGE DESIGN</span></div></div>
+        <div class="other-work-item"><img src="images/image525.jpeg" alt="Waitless"><div class="ow-info"><h4>Waitless HOTSHOT パッケージデザイン</h4><p>MCTオイル燃焼サポートドリンクのリニューアルパッケージ</p><span class="ow-tag">PACKAGE DESIGN</span></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="awards-content fade-in">
+    <div>
+      <p class="section-label">Awards</p>
+      <h2 class="section-title">様々な領域のアワードにおいて受賞</h2>
+      <p class="section-desc">
+        確かな実績と評価の高いクリエイティブでクライアントの課題を解決しながら、ブランドをデザインしていきます。
+        国内外300以上の広告・デザイン賞を受賞。
+      </p>
+    </div>
+    <div>
+      <div class="award-categories">
+        <span class="award-cat">Spikes Asia</span><span class="award-cat">Cannes Lions</span>
+        <span class="award-cat">Good Design Award</span><span class="award-cat">IF Design Award</span>
+        <span class="award-cat">Frame Award</span><span class="award-cat">PRアワードグランプリ</span>
+        <span class="award-cat">文化庁メディア芸術祭</span><span class="award-cat">MTV VMA</span>
+        <span class="award-cat">DIGITAL</span><span class="award-cat">MOVIE</span>
+        <span class="award-cat">ART</span><span class="award-cat">GRAPHIC</span>
+        <span class="award-cat">PR</span><span class="award-cat">EVENT</span>
+        <span class="award-cat">ADVERTISING</span><span class="award-cat">MUSIC VIDEO</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GROUP COMPANY -->
+<section id="group">
+  <p class="section-label fade-in">Group Company</p>
+  <h2 class="section-title fade-in">グループカンパニー</h2>
+  <p class="section-desc fade-in">EPOCHグループは、クリエイティブ以外の領域でもクライアントの課題解決を支援します。</p>
+  <div class="group-grid">
+    <div class="group-card fade-in">
+      <h3>TIME MACHINE</h3>
+      <p>AIスケジュールコンシェルジュサービス「スケコン」を運営。クライアントワークから得た多彩な打ち手を持つプロフェッショナル集団。</p>
+    </div>
+    <div class="group-card fade-in">
+      <h3>HITTATSU MARKETING</h3>
+      <p>「認知」と「獲得」の両面で一気通貫でクライアントのマーケティング課題を解決するサービスを提供。</p>
+    </div>
+    <div class="group-card fade-in">
+      <h3>HITTATSU SALES</h3>
+      <p>66万社以上の企業リストからクライアントに最適な商談を醸成するバーティカル営業支援サービスを運営。</p>
+    </div>
+  </div>
+</section>
+
+<!-- OSERU IMG -->
+<section style="background:var(--bg-secondary);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="oseru-grid fade-in">
+    <div>
+      <p class="section-label">Creative Studio</p>
+      <h2 class="section-title">OSERU IMG.</h2>
+      <p class="section-desc" style="margin-bottom:0;">
+        クリエイティブカンパニーEPOCHから飛び出した、キャラクターIP・イラストに特化したクリエイティブ・スタジオ。
+        10年以上にわたり広告・MV制作・コンテンツ制作そしてクリエイターマネージメントを手掛けるEPOCHの経験と実績を基盤に、
+        企画から制作、運用まで一貫したプロデュース力で、キャラクターIP・イラストの価値を最大化します。
+      </p>
+    </div>
+    <div class="oseru-images">
+      <img src="images/image155.jpg" alt=""><img src="images/image159.jpg" alt="">
+      <img src="images/image160.jpg" alt=""><img src="images/image163.jpg" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- COMPANY INFO -->
+<section>
+  <div class="fade-in" style="max-width:600px;">
+    <p class="section-label">Company Information</p>
+    <h2 class="section-title">会社概要</h2>
+    <table style="width:100%;border-collapse:collapse;font-size:.85rem;">
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:.8rem 0;color:var(--text-secondary);width:35%;">会社名</td><td style="padding:.8rem 0;">株式会社EPOCH</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:.8rem 0;color:var(--text-secondary);">設立</td><td style="padding:.8rem 0;">2013年9月12日</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:.8rem 0;color:var(--text-secondary);">所在地</td><td style="padding:.8rem 0;">東京都品川区</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:.8rem 0;color:var(--text-secondary);">事業内容</td><td style="padding:.8rem 0;">クリエイティブプラニング<br>プロダクションワーク<br>クリエイターマネジメント</td></tr>
+      <tr><td style="padding:.8rem 0;color:var(--text-secondary);">グループ</td><td style="padding:.8rem 0;">TIME MACHINE / HITTATSU MARKETING / HITTATSU SALES</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo">EPOCH</div>
+  <small>&copy; EPOCH Inc. All Rights Reserved.</small>
+</footer>
+
+<script>
+  // Scroll animation
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold:.08, rootMargin:'0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  // Works search & filter
+  const searchInput = document.getElementById('worksSearch');
+  const filterTags = document.querySelectorAll('.filter-tag');
+  const worksGrid = document.getElementById('worksGrid');
+  const workCards = worksGrid.querySelectorAll('.work-card');
+  const countEl = document.getElementById('worksCountNum');
+  const noResults = document.getElementById('noResults');
+  let activeFilter = 'all';
+
+  function filterWorks() {
+    const q = searchInput.value.toLowerCase().trim();
+    let n = 0;
+    workCards.forEach(card => {
+      const tags = card.dataset.tags || '';
+      const text = (card.dataset.text || '').toLowerCase();
+      const inner = card.textContent.toLowerCase();
+      const matchF = activeFilter === 'all' || tags.includes(activeFilter);
+      const matchS = !q || text.includes(q) || inner.includes(q);
+      if (matchF && matchS) { card.classList.remove('hidden'); n++; }
+      else { card.classList.add('hidden'); }
+    });
+    countEl.textContent = n;
+    noResults.style.display = n === 0 ? 'block' : 'none';
+  }
+
+  searchInput.addEventListener('input', filterWorks);
+  filterTags.forEach(tag => {
+    tag.addEventListener('click', () => {
+      filterTags.forEach(t => t.classList.remove('active'));
+      tag.classList.add('active');
+      activeFilter = tag.dataset.filter;
+      filterWorks();
+    });
+  });
+</script>
+</body>
+</html>
